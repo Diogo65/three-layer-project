@@ -1,0 +1,6 @@
+@DevIO.Api3_HostAddress = http://localhost:5172
+
+GET {{DevIO.Api3_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

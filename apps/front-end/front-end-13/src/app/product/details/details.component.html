@@ -1,0 +1,57 @@
+<div class="container main-container">
+    <h4>Excluir {{ product.name }} </h4>
+    <br>
+    <h5>Você tem certeza disso?</h5>
+
+    <div class="row">
+        <div class="col-md-4">
+            <img src="{{ images }}{{ product.image }}" style="width: 300px; height: 428px">
+        </div>
+        <div class="col-md-6">
+            <dl>
+                <dt>
+                    Fornecedor
+                </dt>
+                <dd>
+                    {{ product.supplierName }}
+                </dd>
+                <dt>
+                    Nome
+                </dt>
+                <dd>
+                    {{ product.name }}
+                </dd>
+                <dt>
+                    Descrição
+                </dt>
+                <dd>
+                    {{ product.description }}
+                </dd>
+                <dt>
+                    Valor
+                </dt>
+                <dd>
+                    {{ product.value }}
+                </dd>
+                <dt>
+                    DataCadastro
+                </dt>
+                <dd>
+                    {{ product.creationDate | date:'dd/MM/yyyy' }}
+                </dd>
+                <dt>
+                    Ativo?
+                </dt>
+                <dd>
+                    <input [checked]="product.active" class="check-box" disabled="disabled" type="checkbox">
+                </dd>
+            </dl>
+
+            <div>
+                <a class="btn btn-warning" [routerLink]="['/products/edit',product.id]">Editar</a>&nbsp;
+                <a class="btn btn-info" href="javascript:window.history.back();">Voltar</a>
+            </div>
+        </div>
+    </div>
+
+</div>

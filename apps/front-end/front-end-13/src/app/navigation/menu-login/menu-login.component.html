@@ -1,0 +1,17 @@
+<ul [ngSwitch]="userLoggedIn()" class="navbar-nav">
+    <li *ngSwitchCase="false" class="nav-item" style="padding-right: 30px;">
+        <a class="btn btn-primary" [routerLink]="['/account/login']">Entrar</a>
+    </li>
+    <li *ngSwitchCase="false" class="nav-item">
+        <a class="btn btn-success" [routerLink]="['/account/register']">Crie sua conta</a>
+    </li>
+
+    <li *ngSwitchCase="true" class="nav-item">
+         <!-- esse link nao faz nada, mas pode usar para redirecionar para a pagina de perfil do usuario, trocar senha, etc -->
+        <a class="nav-link text-dark" id="greetingsUser" href="javascript:void(0)">{{ email }}</a>
+    </li>
+    <li *ngSwitchCase="true" class="nav-item">
+        <a class="nav-link text-dark" href="javascript:void(0)" (click)="logout()">
+            Sair <span class="fas fa-sign-out-alt"></span></a>
+    </li>
+</ul>
